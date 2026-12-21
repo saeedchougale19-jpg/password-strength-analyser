@@ -29,14 +29,13 @@ Technologies Used
 
 Password Analysis Criteria
 
-Criteria| Description
-Length| Checks password length
-Uppercase| Checks A-Z
-Lowercase| Checks a-z
-Numbers| Checks 0-9
-Special Characters| Checks symbols
-Whitespace| Detects spaces
-Repeated Characters| Detects consecutive repetitions
+- Length: Checks the total number of characters.
+- Uppercase: Detects A-Z.
+- Lowercase: Detects a-z.
+- Numbers: Detects 0-9.
+- Special Characters: Detects symbols.
+- Whitespace: Identifies spaces.
+- Repeated Characters: Detects consecutive repeated characters.
 
 How to Run
 
