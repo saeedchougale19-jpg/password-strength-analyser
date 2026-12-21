@@ -2,7 +2,7 @@
 #include <string.h>
 #include <ctype.h>
 
-// Function to check uppercase letters
+// Check uppercase letters
 int checkUppercase(char password[])
 {
     for (int i = 0; password[i] != '\0'; i++)
@@ -13,7 +13,7 @@ int checkUppercase(char password[])
     return 0;
 }
 
-// Function to check lowercase letters
+// Check lowercase letters
 int checkLowercase(char password[])
 {
     for (int i = 0; password[i] != '\0'; i++)
@@ -24,7 +24,7 @@ int checkLowercase(char password[])
     return 0;
 }
 
-// Function to check digits
+// Check numbers
 int checkDigit(char password[])
 {
     for (int i = 0; password[i] != '\0'; i++)
@@ -35,7 +35,7 @@ int checkDigit(char password[])
     return 0;
 }
 
-// Function to check special characters
+// Check special characters
 int checkSpecial(char password[])
 {
     for (int i = 0; password[i] != '\0'; i++)
@@ -52,7 +52,6 @@ int checkSpecial(char password[])
 int main()
 {
     char password[100];
-
     int upper, lower, digit, special;
     int score = 0;
 
@@ -61,13 +60,14 @@ int main()
     printf("====================================\n");
 
     printf("\nEnter your password: ");
+
     fgets(password, sizeof(password), stdin);
 
     password[strcspn(password, "\n")] = '\0';
 
     int length = strlen(password);
 
-    // Calling functions
+    // Call checking functions
     upper = checkUppercase(password);
     lower = checkLowercase(password);
     digit = checkDigit(password);
@@ -100,7 +100,7 @@ int main()
     else
         printf("Password Strength: STRONG\n");
 
-    // Suggestions
+    // Display suggestions
     printf("\n========== SUGGESTIONS ==========\n");
 
     if (length < 12)
