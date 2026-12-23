@@ -81,7 +81,6 @@ int main()
 
     printf("====================================\n");
     printf("       PASSWORD STRENGTH ANALYSER\n");
-    printf("             VERSION 2.0\n");
     printf("====================================\n");
 
     printf("\nEnter your password: ");
@@ -113,7 +112,7 @@ int main()
     if (length >= 8)
         score++;
 
-    if (length >= 12)
+    if (length >= 8)
         score++;
 
     score += upper + lower + digit + special;
@@ -136,7 +135,7 @@ int main()
     printf("\nStrength Score  : %d/6\n", score);
 
     // Password classification
-    if (length < 8 || whitespace)
+    if (length < 6 || whitespace)
     {
         printf("Password Strength: WEAK\n");
     }
@@ -152,11 +151,11 @@ int main()
     // Suggestions
     printf("\n========== SUGGESTIONS ==========\n");
 
-    if (length < 8)
-        printf("- Use at least 8 characters.\n");
+    if (length < 6)
+        printf("- Use at least 6 characters.\n");
 
-    if (length < 12)
-        printf("- Prefer at least 12 characters.\n");
+    if (length < 8)
+        printf("- Prefer at least 8 characters.\n");
 
     if (!upper)
         printf("- Add uppercase letters.\n");
