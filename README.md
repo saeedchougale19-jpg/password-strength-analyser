@@ -49,7 +49,6 @@ Sample Output
 
 ========================================
        PASSWORD STRENGTH ANALYSER
-              VERSION 2.0
 ========================================
 
 Enter your password: Hello@123456
