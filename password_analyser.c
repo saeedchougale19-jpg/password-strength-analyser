@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
@@ -104,18 +105,18 @@ int main()
     lower = checkLowercase(password);
     digit = checkDigit(password);
     special = checkSpecial(password);
-
     whitespace = checkWhitespace(password);
     repeated = checkRepeated(password);
 
-    // Calculate score
-    if (length >= 8)
-        score++;
-
+    // Calculate score out of 6
     if (length >= 8)
         score++;
 
     score += upper + lower + digit + special;
+
+    // Sixth criterion: No whitespace
+    if (!whitespace)
+        score++;
 
     // Display analysis
     printf("\n========== ANALYSIS ==========\n");
@@ -125,37 +126,33 @@ int main()
     printf("Lowercase       : %s\n", lower ? "Yes" : "No");
     printf("Numbers         : %s\n", digit ? "Yes" : "No");
     printf("Special Chars   : %s\n", special ? "Yes" : "No");
-
     printf("Whitespace      : %s\n",
            whitespace ? "Detected" : "Not Detected");
-
     printf("Repeated Chars  : %s\n",
            repeated ? "Detected" : "Not Detected");
 
     printf("\nStrength Score  : %d/6\n", score);
 
     // Password classification
-    if (length < 6 || whitespace)
+    if (score == 6 && length >= 8 && !repeated)
+    {
+        printf("Password Strength: STRONG\n");
+        printf("\nExcellent! Your password is satisfactory. All criterias are satisfied\n");
+    }
+    else if (length < 8 || whitespace)
     {
         printf("Password Strength: WEAK\n");
     }
-    else if (score <= 4 || repeated)
-    {
-        printf("Password Strength: MEDIUM\n");
-    }
     else
     {
-        printf("Password Strength: STRONG\n");
+        printf("Password Strength: MEDIUM\n");
     }
 
     // Suggestions
     printf("\n========== SUGGESTIONS ==========\n");
 
-    if (length < 6)
-        printf("- Use at least 6 characters.\n");
-
     if (length < 8)
-        printf("- Prefer at least 8 characters.\n");
+        printf("- Use at least 8 characters.\n");
 
     if (!upper)
         printf("- Add uppercase letters.\n");
@@ -175,11 +172,8 @@ int main()
     if (repeated)
         printf("- Avoid consecutive repeated characters.\n");
 
-    if (score == 6 && length >= 8 &&
-        !whitespace && !repeated)
-    {
-        printf("Excellent! All basic criteria are satisfied.\n");
-    }
+    if (score == 6 && !repeated)
+        printf("- No further improvements required.\n");
 
     printf("\n====================================\n");
 
